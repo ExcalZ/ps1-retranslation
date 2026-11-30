@@ -14,8 +14,8 @@ the ROM - the same shape as the
 **Status: v1.01.** The whole script is translated from the Japanese; the text engine is rebuilt
 (proportional text in the dialogue, the story scenes and every window, full-length names), with
 battle macros, the hospital's Everyone, faster exploration and a dialogue window as narrow as
-the longest line as engine options. Every option
-at 0 still assembles the US/EU release byte for byte. See `work/STATUS.md`.
+the longest line as engine options. Every option at 0 still assembles the US/EU release byte
+for byte. See `work/STATUS.md`.
 
 No ROM is included here. To build you need WLA-DX 10.7 (`wla_dx_v10.7_Win64/` in the
 repository root, or `$WLADX`) and the stock US/EU v3 ROM (CRC32 `00BEF1D7`) at
@@ -57,10 +57,10 @@ checksum and copies the ROM. Checks: `checkbuild.py`, `linecheck.py`, `gentext.p
 ## Releasing
 
 ```bash
-python tools/release.py 1.0
+python tools/release.py 1.01
 ```
 
-after a build and the checks: writes `release/PS1_Retranslation_v1.0/` and its zip (both ignored
+after a build and the checks: writes `release/PS1_Retranslation_v1.01/` and its zip (both ignored
 by git), the patch made against US/EU v3; the readme is rendered from
 `release/readme_template.txt`.
 
