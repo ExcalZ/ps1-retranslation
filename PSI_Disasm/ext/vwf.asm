@@ -112,10 +112,10 @@ VwfNewLine:
 	push	bc
 	push	de
 	ld	a, e
-	cp	$CE
+	cp	DLG_LINE1 & $FF
 	jr	nz, +
 	ld	a, d
-	cp	$7C
+	cp	DLG_LINE1 >> 8
 	jr	nz, +
 	xor	a			; line 1 of a fresh window: set 0
 	jr	++

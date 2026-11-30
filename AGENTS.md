@@ -15,7 +15,7 @@ complete model: copy its structure and tool names when building the pipeline her
 Unlike the siblings this is a **Z80 / Master System** game: the Mega Drive tools
 (`tools/md/`, BlastEm, the 68000 interpreter) do not apply.
 
-**State:** v1.0 (2026-11-26); see `work/STATUS.md`. The script is translated; the engine
+**State:** v1.01 (2026-11-29; v1.0 2026-11-26); see `work/STATUS.md`. The script is translated; the engine
 options on are listed in `PSI_Disasm/ps1.options.asm` (`docs/pipeline.md` section 6; the plan in
 `docs/engine-plan.md`).
 
@@ -98,7 +98,8 @@ failed build (chain commands with `&&` and `test ! -f PSI_Disasm/ps1.log`).
   `hospital_everyone` (on: the hospital's party menu ends in Everyone, `ext/hospital.asm`): its
   word in segment `hospital_words` (kind `macro`) and its two lines, `HospAllCost` and
   `HospAllNone`, entries of `dialogue.json` marked `added` (no stock text: `us` empty, `end` the
-  end code to keep). Without them:
+  end code to keep); with `narrow_dialogue` (on): the dialogue window is 12 cells wide, its
+  text exactly the 80 px of a line (the budget is unchanged). Without them:
 * Budgets: dialogue and messages 18 cells a line (the window scrolls, no line limit);
   cut-scenes 20 cells, 4 lines a page; inserts count at their widest ({NAME} 4, {ENEMY} and
   {ITEM} 8, {NUMBER} 5). Names: party 4, items 8, enemies 8.
@@ -119,7 +120,7 @@ quotes.
 * Emulator: **Mesen 2.1.1** (`Mesen_2.1.1/`, git-ignored, or `$MESEN`), run only through
   `python tools/ps1emu.py SCENARIO [--rom=] [--expect=ID,...]`: headless, bounded, log and
   screenshots in `work/analysis/` (`docs/pipeline.md` section 7). Scenarios in
-  `work/scripts/` on top of `lib.lua`: `boot`, `opening`, `talk`, `forcetalk talk=N`, `fieldmenu`,
+  `work/scripts/` on top of `lib.lua`: `boot`, `opening`, `talk`, `forcetalk talk=N`, `dialogedge talk=N` (the window's edges and the face's tiles), `fieldmenu`,
   `menus`, `savegame`, then `continue --keep-sram`, `shop shop=N`, `battle enemy=N`,
   `partymenu`, `healtarget`, `inventory`, `battlelist enemy=N`, `windows screen=hospital|church|sell|port|dungeon`,
   `hospital [case=pay|none|short|one] [party=N] [dead=K]` (the hospital's Everyone),

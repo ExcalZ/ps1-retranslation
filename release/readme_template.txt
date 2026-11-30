@@ -65,6 +65,8 @@ notice first:
 
   - Proportional (variable-width) text in the dialogue window, in the
     story scenes and in every menu window.
+  - A narrower dialogue window, 12 cells wide instead of 20: as wide as
+    the longest line of the script, with no empty space beside the text.
   - Item and enemy names of up to 14 letters, party names of up to six.
   - The script is stored apart from the original data, so no line had to
     be shortened to fit.
@@ -238,7 +240,9 @@ supply your own copy of the game.
   10. CHANGELOG
 --------------------------------------------------------------------------------
 
-  v@VERSION@  -  @DATE@  -  Initial release
+  v@VERSION@  -  @DATE@  -  The dialogue window narrowed to the width of
+                           the longest line (12 cells instead of 20).
+  v1.0  -  26.11.2026  -  Initial release
 
 
 ================================================================================

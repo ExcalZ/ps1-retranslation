@@ -11,9 +11,10 @@ the ROM - the same shape as the
 
 **Players:** get the patch from the [Releases page](https://github.com/ExcalZ/ps1-retranslation/releases/latest) - the zip has an offline patcher (`Patcher.html`, for the US/European release, version 3), the BPS patch and the readme. Nothing else on this page is needed to play. No ROM is included here or there.
 
-**Status: v1.0.** The whole script is translated from the Japanese; the text engine is rebuilt
+**Status: v1.01.** The whole script is translated from the Japanese; the text engine is rebuilt
 (proportional text in the dialogue, the story scenes and every window, full-length names), with
-battle macros, the hospital's Everyone and faster exploration as engine options. Every option
+battle macros, the hospital's Everyone, faster exploration and a dialogue window as narrow as
+the longest line as engine options. Every option
 at 0 still assembles the US/EU release byte for byte. See `work/STATUS.md`.
 
 No ROM is included here. To build you need WLA-DX 10.7 (`wla_dx_v10.7_Win64/` in the

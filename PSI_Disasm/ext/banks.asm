@@ -130,6 +130,9 @@ WinSF_Caps:
 	ld	de, (WinRunVram)
 	jp	WinRun_FallbackCaps
 .ENDIF
+.IF narrow_dialogue == 1
+.include "ext\dialogue.asm"	; the dialogue window 12 cells wide (last: the code before keeps its addresses)
+.ENDIF
 .BANK 63 SLOT 2
 .ORG $0000
 Bank63:

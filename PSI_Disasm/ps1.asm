@@ -7237,15 +7237,22 @@ LABEL_31D4:
 	ld	a, $FF
 	ld	($C2D3), a
 	push	hl
+.IF narrow_dialogue == 1
+	ld	a, :DlgOpen		; narrow_dialogue: the window's frame from bank 35 (ext/vwf.asm)
+	ld	hl, DlgOpen
+	call	FarCall
+.DSB 10, $00
+.ELSE
 	ld	hl, $DA18
 	ld	de, $7C8C
 	ld	bc, $0628
 	call	LABEL_3AA6
 	ld	hl, LABEL_B27_B5EF
 	call	LABEL_3A57
+.ENDIF
 	pop	hl
 LABEL_31F4:
-	ld	de, $7CCE
+	ld	de, DLG_LINE1		; $7CCE in the stock
 	ld	bc, $1200
 LABEL_31FA:
 	ld	a, (hl)
@@ -7273,10 +7280,17 @@ LABEL_321B:
 	cp	$5F
 	jr	nz, LABEL_3231
 	push	hl
+.IF narrow_dialogue == 1
+	ld	a, :DlgFrame		; narrow_dialogue: {CLR} draws the frame afresh
+	ld	hl, DlgFrame
+	call	FarCall
+.DSB 4, $00
+.ELSE
 	ld	hl, LABEL_B27_B5EF
 	ld	de, $7C8C
 	ld	bc, $0628
 	call	LABEL_3A83
+.ENDIF
 	pop	hl
 	inc	hl
 	jp	LABEL_31F4
@@ -7288,7 +7302,7 @@ LABEL_3235:
 	ld	a, c
 	or	a
 	call	nz, LABEL_342C
-	ld	de, $7D4E
+	ld	de, DLG_LINE2		; $7D4E in the stock
 	ld	bc, $1201
 	inc	hl
 	jp	LABEL_31FA
@@ -7797,7 +7811,7 @@ LABEL_3420:
 	ld	a, c
 	or	a
 	call	nz, LABEL_342C
-	ld	de, $7D4E
+	ld	de, DLG_LINE2
 	ld	bc, $1201
 	ret
 
@@ -7814,15 +7828,15 @@ LABEL_342C:
 
 LABEL_3439:
 	ld	hl, $DB08
-	ld	de, $7D0E
-	ld	bc, $0324
+	ld	de, DLG_ROW20		; the window's geometry (ext/vwf_ram.asm): stock $7D0E
+	ld	bc, DLG_SCROLL		; $0324
 	call	LABEL_3AA6
 	ld	hl, $DB08
-	ld	de, $7CCE
-	ld	bc, $0324
+	ld	de, DLG_LINE1		; $7CCE
+	ld	bc, DLG_SCROLL
 	call	LABEL_3A83
-	ld	hl, LABEL_B27_B619
-	ld	bc, $0124
+	ld	hl, LABEL_B27_B619	; a row of 18 blanks: narrow_dialogue draws the first 10
+	ld	bc, DLG_BLANK		; $0124
 	call	LABEL_3A83
 	ld	b, $04
 LABEL_345C:
@@ -7839,8 +7853,8 @@ LABEL_3464:
 
 	ld	(hl), $00
 	ld	hl, $DA18
-	ld	de, $7C8C
-	ld	bc, $0628
+	ld	de, DLG_VRAM		; $7C8C in the stock
+	ld	bc, DLG_SIZE		; $0628
 	jp	LABEL_3A57
 
 

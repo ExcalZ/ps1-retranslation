@@ -507,3 +507,37 @@ waiting on the owner's decisions (`work/glossary.md`, questions 1-6).
   `healtarget`, `menus`; checkbuild, linecheck, test_text, checkstock (byte-identical). Found:
   the stock fee is 8 bits, so a member missing more than 255 HP and MP together is charged the
   remainder (Everyone sums those same fees).
+
+* **A narrower dialogue window (2026-11-29): `narrow_dialogue`.** The owner asked for the
+  dialogue windows shrunk to fit the longest text, to cut the empty space. A `vwf_dialogue`
+  line is at most 80 px (10 tiles, the line's tile set), and 42 lines of the script reach it,
+  so the window is now 12 cells (the borders and the 10 text cells) instead of 20, centred as
+  the stock's at r18 c10; the 8 empty cells right of every line are gone. linecheck's budget
+  is unchanged. The geometry is `DLG_*` in `ext/vwf_ram.asm` (the stock values without the
+  option) in place of the stock literals; the frame is `DlgMap` in bank 35 (`ext/dialogue.asm`,
+  last in the bank, so the savestates' code keeps its addresses), drawn through `DlgOpen` /
+  `DlgFrame` from `LABEL_31D4` and `{CLR}`. The harness finds the window's column by its left
+  edge (`dialogue_col()`). Checked: checkbuild, linecheck, gentext --check, test_text,
+  checkstock (byte-identical); scenarios `opening`, `talk`, `forcetalk`, `hospital` (pay, none),
+  `windows` hospital and church, `battle` (and four members, several rounds), `battlelist`,
+  `macros`, `shop`, `myau`, `tyron`, `partymenu`, `healtarget`, `inventory`, `menus`, `ending`:
+  every window line read back (126) is a line of dialogue.json, the scroll included. Seen: in a
+  battle the window opens over the status box of the member whose turn it is; the boxes at c8
+  and c16 now show their outer 2 cells beside it (the stock's 20 cells showed 6 of the boxes at
+  c0 and c24 instead); kept (the owner, 2026-11-29).
+  The face's tiles (the owner asked, 2026-11-29): a window line still owns exactly its 10 tiles
+  ($EC-$F5 or $F6-$FF), and the window now has exactly its 10 cells: `VwfStartLine` points 10
+  cells at them, the printer's `de` never moves on (the line state keeps its wrap off) and
+  `VwfDraw` clips at 80 px, so a line can write past neither. New scenario `dialogedge` checks
+  it page by page; on a trial build with 0002 / 0006 at exactly 80 px (wide glyphs, narrow ones,
+  `{NAME}` at its widest, a three-line page for the scroll, a `{CLR}`) every check held, the ink
+  reaching px 78. Then the whole suite: every build check, and 47 scenario runs (every one in
+  pipeline.md 7 with its check, the hospital's six cases, the macros' three, savegame /
+  continue with and without macros, `equip`, `macroswitch`, `farcall`, `dungeon_anim`,
+  `exploration`, `mapwalk`): all pass but `battle enemy=5 strong=0 party=4` now and then. That
+  run's cap is 40 commands (10 rounds of four), and Mesen's SMS RAM powers on random
+  (`Sms.RamPowerOnState`), so the fight's length varies by run: six runs on each width went 18-40
+  commands (narrow) and 20-40 (stock width), each width reaching the cap once. Not the window.
+  Released as **v1.01** (the owner, 2026-11-29): `python tools/release.py 1.01`, the readme's
+  changelog and Under the hood list the window; the zip's patch applied to v3 gives this
+  build byte for byte (CRC32 EDDE8B82, header checksum 4EF8).

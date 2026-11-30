@@ -130,3 +130,21 @@
 ; cells take the sprite palette (attribute bit 3), whose 21 and 22 are red and amber while a
 ; battle or the interaction screen is up (battle_macros' marks: 5 red, 6 amber)
 .define WinInk		$C7E3
+; the dialogue window (LABEL_31D4): 6 rows of DLG_W cells from r18 c DLG_COL, its two text
+; lines on r19-20 and r21-22 from the next column. Stock: 20 cells at c6, 18 for the text.
+; narrow_dialogue: 12 cells at c10 (centred, as the stock), the text's 10 cells - 80 px, a
+; vwf_dialogue line - from c11
+.IF narrow_dialogue == 1
+.define DLG_COL	10
+.define DLG_W	12
+.ELSE
+.define DLG_COL	6
+.define DLG_W	20
+.ENDIF
+.define DLG_VRAM	($7C80 + 2 * DLG_COL)		; r18: the window's top left
+.define DLG_SIZE	($0600 + 2 * DLG_W)		; 6 rows, the bytes of a row
+.define DLG_LINE1	($7CC0 + 2 * DLG_COL + 2)	; r19: line 1
+.define DLG_ROW20	($7D00 + 2 * DLG_COL + 2)	; r20
+.define DLG_LINE2	($7D40 + 2 * DLG_COL + 2)	; r21: line 2
+.define DLG_SCROLL	($0300 + 2 * DLG_W - 4)		; the scroll: 3 rows of the text's cells
+.define DLG_BLANK	($0100 + 2 * DLG_W - 4)		; and a blank row of them

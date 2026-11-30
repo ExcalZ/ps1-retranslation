@@ -231,10 +231,20 @@ local function vwf_line(lower_row, col, ntiles, lo, hi)
   return "vwf:" .. table.concat(hex)
 end
 
--- the dialogue window's two lines (rows 19-22, columns 7-24)
+-- the dialogue window's first text column: 7 (the stock's 20 cells, text in columns 7-24) or,
+-- with narrow_dialogue, 11 (12 cells at column 10, text in 11-20): its left edge, tile $1F3,
+-- on row 19 at column 10, where the stock window has a line's tile
+function dialogue_col()
+  if cell(19, 10) == 0x1F3 then return 11 end
+  return 7
+end
+
+-- the dialogue window's two lines (rows 19-22)
 function dialogue_text()
-  return { vwf_line(20, 7, 10, 0xEC, 0xFF) or text_line(20, 7, 24),
-           vwf_line(22, 7, 10, 0xEC, 0xFF) or text_line(22, 7, 24) }
+  local c = dialogue_col()
+  local last = c == 11 and 20 or 24
+  return { vwf_line(20, c, 10, 0xEC, 0xFF) or text_line(20, c, last),
+           vwf_line(22, c, 10, 0xEC, 0xFF) or text_line(22, c, last) }
 end
 
 -- a cut-scene line drawn by vwf_cutscene: 15 tiles from column 6 in $C1-$FC, and the upper
