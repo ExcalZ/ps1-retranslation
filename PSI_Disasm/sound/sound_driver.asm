@@ -2901,3 +2901,37 @@ LABEL_B12_A969:
 .IF relocate_script == 0
 .include "text\messages.asm"
 .ENDIF
+
+.IF fm_sound == 1
+; fm_sound (needs relocate_script: the messages' room is free): the driver for each entry. No FM
+; unit ($C000 = 0, ext/fmsound.asm): the US driver here, as without the option. The unit: the
+; Japanese release's driver, bank 36, paged by the ld ($FFFF), a at $BFF4 / $BFF7 / $BFFA, so
+; that the next instruction is bank 36's at $BFF7 / $BFFA / $BFFD, its jp to the entry
+; (ext/banks.asm: the JP bank's last 9 bytes, free there).
+.ORG $3FD0
+SndSelUpdate:
+	ld a, ($C000)
+	or a
+	jp z, Snd_UpdateAll
+	ld a, :FmSoundBank
+	jp SndSelPage0
+SndSelInit:
+	ld a, ($C000)
+	or a
+	jp z, Snd_InitDriver
+	ld a, :FmSoundBank
+	jp SndSelPage1
+SndSelMute:
+	ld a, ($C000)
+	or a
+	jp z, Snd_SilencePSG
+	ld a, :FmSoundBank
+	jp SndSelPage2
+.ORG $3FF4
+SndSelPage0:
+	ld ($FFFF), a		; -> bank 36 $BFF7: jp $8052, its update
+SndSelPage1:
+	ld ($FFFF), a		; -> bank 36 $BFFA: jp $8000, its init
+SndSelPage2:
+	ld ($FFFF), a		; -> bank 36 $BFFD: jp $801F, its mute
+.ENDIF

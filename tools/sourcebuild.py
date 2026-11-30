@@ -57,7 +57,31 @@ def run(cmd):
     return p.returncode, p.stdout + p.stderr
 
 
+# fm_sound: bank 36 is the JP ROM's bank 12, its sound driver with the FM code (ext/fmsound.asm)
+JP_ROM = os.path.join(ROOT, 'work', 'ps1jp_stock.sms')
+JP_CRC = 0x6605D36A
+FM_BIN = os.path.join(DISASM, 'ext', 'fmsound.bin')
+
+
+def fm_bank():
+    """Write ext/fmsound.bin (git-ignored: game data) from the JP ROM when fm_sound is on."""
+    import re
+    import zlib
+    opts = open(os.path.join(DISASM, 'ps1.options.asm'), encoding='utf-8').read()
+    if not re.search(r'(?m)^\.define\s+fm_sound\s+1\b', opts):
+        return
+    if not os.path.exists(JP_ROM):
+        raise SystemExit('fm_sound needs the Japanese ROM at work/ps1jp_stock.sms (CRC32 %08X)' % JP_CRC)
+    jp = open(JP_ROM, 'rb').read()
+    if zlib.crc32(jp) != JP_CRC:
+        raise SystemExit('work/ps1jp_stock.sms: CRC32 %08X, not %08X' % (zlib.crc32(jp), JP_CRC))
+    bank = jp[0x30000:0x34000]
+    if not os.path.exists(FM_BIN) or open(FM_BIN, 'rb').read() != bank:
+        open(FM_BIN, 'wb').write(bank)
+
+
 def assemble():
+    fm_bank()
     for f in (LOG, os.path.join(DISASM, 'ps1.o')):
         try:
             os.remove(f)

@@ -538,6 +538,32 @@ waiting on the owner's decisions (`work/glossary.md`, questions 1-6).
   run's cap is 40 commands (10 rounds of four), and Mesen's SMS RAM powers on random
   (`Sms.RamPowerOnState`), so the fight's length varies by run: six runs on each width went 18-40
   commands (narrow) and 20-40 (stock width), each width reaching the cap once. Not the window.
-  Released as **v1.01** (the owner, 2026-11-29): `python tools/release.py 1.01`, the readme's
-  changelog and Under the hood list the window; the zip's patch applied to v3 gives this
-  build byte for byte (CRC32 EDDE8B82, header checksum 4EF8).
+  Packaged as v1.01 (the owner, 2026-11-29: "make it 1.01"), then held back for the FM music
+  below before it was published.
+
+* **The Japanese release's FM music (2026-11-29): `fm_sound`.** A review said the patch lacks
+  the Japanese release's music, the US ROM being its base; the owner chose to restore it before
+  publishing v1.01. The JP release plays its music on the FM Sound Unit (YM2413) when one is
+  there; US/EU v3 has no FM code and never looks for the unit. The JP sound driver (its bank 12)
+  is the US one plus the FM code and voices, with the same RAM, requests (`$C004`) and entries
+  but the update (`$8052`, the US `$8043`), and `$C000` = 1 with the unit. Bank 36 is that bank
+  as it is (`ext/fmsound.bin`, written by `sourcebuild.py` from `work/ps1jp_stock.sms`, never
+  committed); `MainSetup`'s RAM clear jumps to `FmBoot` (bank 37), the stock clear and the JP
+  release's FM check. First the stubs paged bank 36 for every console; scenario `fmsound`
+  (which decodes the PSG's registers frame by frame from the driver's writes) then showed the
+  JP driver's PSG play differs from the US one's on 43 of 78 requests (its drums cut tone
+  channel 3, which the US driver keeps sounding). So the driver is chosen at run time: the
+  stubs jump to selectors at the end of bank 12 (`sound/sound_driver.asm`, in the room
+  `relocate_script` freed), which run the US driver without the unit and page bank 36 in with
+  it (a `ld ($FFFF), a` placed so that the next instruction is bank 36's `jp` to the entry, in
+  that bank's last 9 free bytes). Checked: checkbuild, linecheck, gentext --check, checkstock
+  (byte-identical), test_text; `fmsound`: without the unit (`--no-fm`) the PSG states match
+  v1.01's on all 78 requests and nothing is written to the unit; with it `$C000` = 1, every
+  song and every effect is played on the unit and the PSG stays silent (port `$F2` = 1, as the
+  JP release sets it). New: `ps1emu.py --no-fm` (every run has the unit otherwise),
+  `tools/fmcompare.py`. Then the suite on this build, with the unit (and `--no-fm` where marked):
+  `boot` (both), `opening` (both), `talk`, `forcetalk`, `dialogedge`, `fieldmenu`, `menus`,
+  `savegame` / `continue` (and with macros), `shop`, `battle` (both), `battlelist`, `windows`
+  hospital and church, `hospital` (pay, none), `inventory`, `partymenu`, `healtarget`, `macros`,
+  `myau`, `tyron`, `lutz`, `wings`, `ending` (both): 31 runs, all pass. Not checked: real hardware (a Japanese Master System or a Mark III with
+  the unit); Mesen only.

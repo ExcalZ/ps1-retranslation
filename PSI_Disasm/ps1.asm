@@ -220,12 +220,19 @@ MainSetup:
 	ld	(hl), $02	; Page 2 - ROM bank 2
 
 ; Clear work RAM
+.IF fm_sound == 1
+	ld	a, :FmBoot	; the clear, then the Japanese release's FM check (ext/fmsound.asm)
+	ld	($FFFF), a
+	jp	FmBoot
+.DSB 4, $00
+.ELSE
 	ld	hl, $C000
 	ld	de, $C001
 	ld	bc, $1FFF
 	ld	(hl), l	; clear byte in $C000
 	ldir			; then do the rest (until bc = 0)
-
+.ENDIF
+FmBootDone:
 	call	CallSndInit
 	call	LABEL_3A4
 	call	LABEL_318
@@ -541,6 +548,24 @@ LABEL_2DF:
 	jp	LABEL_147
 
 
+.IF fm_sound == 1
+; bank 12 still, but each entry through its selector at the end of the bank
+; (sound/sound_driver.asm): the US driver, or with the FM unit the Japanese one
+CallSndUpdate:
+	ld	hl, $FFFF
+	ld	(hl), :Bank12
+	jp	SndSelUpdate
+
+CallSndInit:
+	ld	hl, $FFFF
+	ld	(hl), :Bank12
+	jp	SndSelInit
+
+CallSndMute:
+	ld	hl, $FFFF
+	ld	(hl), :Bank12
+	jp	SndSelMute
+.ELSE
 CallSndUpdate:
 	ld	hl, $FFFF
 	ld	(hl), :Bank12
@@ -555,6 +580,7 @@ CallSndMute:
 	ld	hl, $FFFF
 	ld	(hl), :Bank12
 	jp	Snd_SilencePSG
+.ENDIF
 
 
 LABEL_2FD:

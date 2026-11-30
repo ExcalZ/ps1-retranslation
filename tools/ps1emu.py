@@ -3,6 +3,7 @@
     python tools/ps1emu.py SCENARIO [--rom=PATH] [--timeout=SECONDS] [--frames=N]
                                     [--expect=ID,ID,...] [--dialogue=PATH]
                                     [--words=SEGMENT[:a-b],...] [--script=PATH] [--keep-sram]
+                                    [--no-fm]
                                     [key=value ...]
 
 SCENARIO is work/scripts/SCENARIO.lua (or a path). The runner writes one Lua file to
@@ -15,6 +16,9 @@ land in work/analysis/ (git-ignored) as SCENARIO.log and SCENARIO_NNN_name.png.
 Each run starts with a blank battery: Mesen keeps the cartridge RAM in Mesen_2.1.1/Saves/,
 and the runner deletes the ROM's .sav first unless --keep-sram (a saved game would otherwise
 change what the next run sees, e.g. no naming screen for a slot already named).
+
+Mesen emulates the FM Sound Unit (Sms.EnableFmAudio): every run has it, as a Japanese console
+with the unit would, unless --no-fm (an export console: the fm_sound driver plays the PSG).
 
 Bounded three ways: every wait in lib.lua has a frame limit, the run stops at --frames
 (default 30000, about 8 minutes of game time), and Mesen's own --timeout (default 120 s)
@@ -63,9 +67,10 @@ def mesen():
     raise SystemExit('Mesen not found: set MESEN or unpack Mesen 2.1.1 into Mesen_2.1.1/')
 
 
-def ensure_settings(exe):
-    """Portable mode: settings.json beside the exe, with Lua I/O access on and an SMS pad in
-    port 1 (Mesen sets the pad up only in its first-run wizard, which the runner skips)."""
+def ensure_settings(exe, fm=True):
+    """Portable mode: settings.json beside the exe, with Lua I/O access on, an SMS pad in
+    port 1 (Mesen sets the pad up only in its first-run wizard, which the runner skips) and the
+    FM Sound Unit on or off."""
     path = os.path.join(os.path.dirname(exe), 'settings.json')
     cfg = {}
     if os.path.exists(path):
@@ -76,6 +81,7 @@ def ensure_settings(exe):
     before = json.dumps(cfg, sort_keys=True)
     cfg.setdefault('Debug', {}).setdefault('ScriptWindow', {})['AllowIoOsAccess'] = True
     cfg.setdefault('Sms', {}).setdefault('Port1', {})['Type'] = 'SmsController'
+    cfg['Sms']['EnableFmAudio'] = fm
     if json.dumps(cfg, sort_keys=True) != before:
         json.dump(cfg, open(path, 'w', encoding='utf-8'), indent=1)
 
@@ -133,7 +139,7 @@ def compose(name, scenario, params, frames):
 SCRIPT_PATH = None                     # main: --script=
 
 
-def run(name, rom=None, params=None, timeout=120, frames=30000, keep_sram=False):
+def run(name, rom=None, params=None, timeout=120, frames=30000, keep_sram=False, fm=True):
     """Run one scenario; returns (exit code, log lines)."""
     scenario = name if name.endswith('.lua') else os.path.join(SCRIPTS, name + '.lua')
     name = os.path.splitext(os.path.basename(scenario))[0]
@@ -141,7 +147,7 @@ def run(name, rom=None, params=None, timeout=120, frames=30000, keep_sram=False)
     if not os.path.exists(rom):
         raise SystemExit('no ROM at %s (build one with tools/sourcebuild.py)' % rom)
     exe = mesen()
-    ensure_settings(exe)
+    ensure_settings(exe, fm)
     if not keep_sram:                    # every run starts with a blank battery (no saved games)
         sav = os.path.join(os.path.dirname(exe), 'Saves', os.path.splitext(os.path.basename(rom))[0] + '.sav')
         if os.path.exists(sav):
@@ -326,7 +332,8 @@ def main():
     global SCRIPT_PATH
     SCRIPT_PATH = opts.get('script')
     code, lines = run(args[0], opts.get('rom'), params, int(opts.get('timeout', 120)),
-                      int(opts.get('frames', 30000)), '--keep-sram' in sys.argv)
+                      int(opts.get('frames', 30000)), '--keep-sram' in sys.argv,
+                      '--no-fm' not in sys.argv)
     for l in lines:
         print(l)
     print('%s: %s (exit %d)' % (args[0], EXIT.get(code, 'Mesen did not finish (timeout or crash)'), code))

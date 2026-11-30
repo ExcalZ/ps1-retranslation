@@ -67,6 +67,10 @@ notice first:
     story scenes and in every menu window.
   - A narrower dialogue window, 12 cells wide instead of 20: as wide as
     the longest line of the script, with no empty space beside the text.
+  - FM music, as in the Japanese release: on a Japanese Master System, a
+    Mark III with the FM Sound Unit, or an emulator with FM sound turned
+    on, the music and sound effects play on the FM chip. Other consoles
+    hear the original PSG sound, as before.
   - Item and enemy names of up to 14 letters, party names of up to six.
   - The script is stored apart from the original data, so no line had to
     be shortened to fit.
@@ -176,7 +180,7 @@ supply your own copy of the game.
   5. TESTED ON
 --------------------------------------------------------------------------------
 
-  Emulator:      Mesen 2.1.1
+  Emulator:      Mesen 2.1.1, with FM sound on and off
 
   This release has not been tested on real hardware. The image is a 1 MB
   ROM on the standard Sega mapper with the game's battery RAM, which flash
@@ -242,6 +246,7 @@ supply your own copy of the game.
 
   v@VERSION@  -  @DATE@  -  The dialogue window narrowed to the width of
                            the longest line (12 cells instead of 20).
+                           FM music restored from the Japanese release.
   v1.0  -  26.11.2026  -  Initial release
 
 

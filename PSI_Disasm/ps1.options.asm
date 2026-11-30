@@ -22,6 +22,8 @@
 .define hospital_everyone 1	; the hospital's party menu ends in Everyone: the members' fees summed, all healed
 				; (needs long_names, vwf_windows; ext/hospital.asm)
 .define narrow_dialogue 1	; the dialogue window 12 cells wide, its text the 80 px of a line (needs vwf_dialogue)
+.define fm_sound 1		; the Japanese release's sound driver: the music on the FM Sound Unit when one is
+				; present, the PSG otherwise (needs expand_rom, work/ps1jp_stock.sms; ext/fmsound.asm)
 
 .define fast_transitions 1	; palette fades at two frames per step instead of four
 .define fast_walk 1		; twice the on-foot map speed; shorter dungeon step/turn animations

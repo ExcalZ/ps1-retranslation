@@ -98,7 +98,9 @@ failed build (chain commands with `&&` and `test ! -f PSI_Disasm/ps1.log`).
   `hospital_everyone` (on: the hospital's party menu ends in Everyone, `ext/hospital.asm`): its
   word in segment `hospital_words` (kind `macro`) and its two lines, `HospAllCost` and
   `HospAllNone`, entries of `dialogue.json` marked `added` (no stock text: `us` empty, `end` the
-  end code to keep); with `narrow_dialogue` (on): the dialogue window is 12 cells wide, its
+  end code to keep); with `fm_sound` (on: the Japanese release's sound driver, the music on the
+  FM Sound Unit when there is one, `ext/fmsound.asm`): the build needs `work/ps1jp_stock.sms`
+  (its bank 12 becomes bank 36; `ext/fmsound.bin`, never committed); with `narrow_dialogue` (on): the dialogue window is 12 cells wide, its
   text exactly the 80 px of a line (the budget is unchanged). Without them:
 * Budgets: dialogue and messages 18 cells a line (the window scrolls, no line limit);
   cut-scenes 20 cells, 4 lines a page; inserts count at their widest ({NAME} 4, {ENEMY} and
@@ -127,7 +129,8 @@ quotes.
   `myau`, `tyron`, `lutz`, `wings`, `ending [answer=no]` (the story scenes and the credits),
   `macros` (a macro set in the field menu, then used in a battle; `savegame macros=1` then
   `continue macros=1 --keep-sram` for the save), `vramdump enemy=N` (then `tools/vramsheet.py`: the
-  battle's VRAM as a tile sheet, free tiles marked)
+  battle's VRAM as a tile sheet, free tiles marked), `fmsound fm=1` and `fmsound fm=0 --no-fm`
+  (the sound driver's PSG and FM writes per request; `tools/fmcompare.py` compares two runs)
   (`docs/pipeline.md` section 7 has the table and each one's check). Any scenario takes
   `state=PATH` to start from a Mesen savestate instead of the power-on (the owner saves one at a
   bug: `Mesen_2.1.1/SaveStates/ps1en_N.mss`; game data, never committed). To see a line in the game

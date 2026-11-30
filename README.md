@@ -13,14 +13,15 @@ the ROM - the same shape as the
 
 **Status: v1.01.** The whole script is translated from the Japanese; the text engine is rebuilt
 (proportional text in the dialogue, the story scenes and every window, full-length names), with
-battle macros, the hospital's Everyone, faster exploration and a dialogue window as narrow as
-the longest line as engine options. Every option at 0 still assembles the US/EU release byte
+battle macros, the hospital's Everyone, faster exploration, a dialogue window as narrow as the
+longest line and the Japanese release's FM music as engine options. Every option at 0 still assembles the US/EU release byte
 for byte. See `work/STATUS.md`.
 
 No ROM is included here. To build you need WLA-DX 10.7 (`wla_dx_v10.7_Win64/` in the
 repository root, or `$WLADX`) and the stock US/EU v3 ROM (CRC32 `00BEF1D7`) at
 `PSI_Disasm/ps1original.sms`.
-Aligning the Japanese script will need the JP ROM as `work/ps1jp_stock.sms`.
+The build also needs the Japanese ROM (CRC32 `6605D36A`) at `work/ps1jp_stock.sms`: the
+`fm_sound` option takes its sound driver from it (and aligning the Japanese script reads it).
 
 ## Repository map
 

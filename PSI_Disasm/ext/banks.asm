@@ -133,6 +133,25 @@ WinSF_Caps:
 .IF narrow_dialogue == 1
 .include "ext\dialogue.asm"	; the dialogue window 12 cells wide (last: the code before keeps its addresses)
 .ENDIF
+
+.IF fm_sound == 1
+.BANK 36 SLOT 2
+.ORG $0000
+FmSoundBank:
+.incbin "ext\fmsound.bin" READ $3FF7	; the JP ROM's bank 12, its sound driver (tools/sourcebuild.py)
+; where bank 12's selectors (sound/sound_driver.asm) land when they page this bank in: the JP
+; driver's entries (the US driver's but the update, $8043 there)
+FmSndUpdate:
+	jp $8052
+FmSndInit:
+	jp $8000
+FmSndMute:
+	jp $801F
+
+.BANK 37 SLOT 2
+.ORG $0000
+.include "ext\fmsound.asm"	; the power-on clear and FM check
+.ENDIF
 .BANK 63 SLOT 2
 .ORG $0000
 Bank63:
