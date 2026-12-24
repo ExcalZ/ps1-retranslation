@@ -74,8 +74,8 @@ WinEP_Shown:
 	ld	a, ($C2DB)		; a talk that shows an enemy's pictures, not a person's
 	or	a			; (the governor's robot guard, LABEL_53BF): its handler
 	jr	z, +			; called LABEL_5FFE, which fills the enemy slots ($C440;
-	ld	a, ($C440)		; LABEL_617D clears them for a person). A slot a battle
-	or	a			; left (the party fled) only makes the pool smaller
+	ld	a, ($C440)		; LABEL_617D clears them for a person, WinPersonHook the
+	or	a			; first for none: a fled fight leaves them filled)
 	jr	z, +
 	ld	c, 5
 	ld	a, ($C2E6)

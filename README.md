@@ -11,7 +11,7 @@ the ROM - the same shape as the
 
 **Players:** get the patch from the [Releases page](https://github.com/ExcalZ/ps1-retranslation/releases/latest) - the zip has an offline patcher (`Patcher.html`, for the US/European release, version 3), the BPS patch and the readme. Nothing else on this page is needed to play. No ROM is included here or there.
 
-**Status: v1.01.** The whole script is translated from the Japanese; the text engine is rebuilt
+**Status: v1.02.** The whole script is translated from the Japanese; the text engine is rebuilt
 (proportional text in the dialogue, the story scenes and every window, full-length names), with
 battle macros, the hospital's Everyone, faster exploration, a dialogue window as narrow as the
 longest line and the Japanese release's FM music as engine options. Every option at 0 still assembles the US/EU release byte
@@ -58,10 +58,10 @@ checksum and copies the ROM. Checks: `checkbuild.py`, `linecheck.py`, `gentext.p
 ## Releasing
 
 ```bash
-python tools/release.py 1.01
+python tools/release.py 1.02
 ```
 
-after a build and the checks: writes `release/PS1_Retranslation_v1.01/` and its zip (both ignored
+after a build and the checks: writes `release/PS1_Retranslation_v1.02/` and its zip (both ignored
 by git), the patch made against US/EU v3; the readme is rendered from
 `release/readme_template.txt`.
 

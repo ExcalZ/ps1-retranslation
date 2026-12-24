@@ -567,3 +567,18 @@ waiting on the owner's decisions (`work/glossary.md`, questions 1-6).
   hospital and church, `hospital` (pay, none), `inventory`, `partymenu`, `healtarget`, `macros`,
   `myau`, `tyron`, `lutz`, `wings`, `ending` (both): 31 runs, all pass. Not checked: real hardware (a Japanese Master System or a Mark III with
   the unit); Mesen only.
+
+* **Bayamare's summit after a fled fight (2026-12-24).** GitHub issue 1 (a player on the first
+  climb): the Item list cut off part way, the rest blank; leaving and returning cured it. The
+  blanks are the out-of-tiles fallback of 2026-11-26 at work; the pool was too small. A fight the
+  party flees leaves the enemy slots filled (`$C440`; a won one clears them, and only
+  `LABEL_5FFE` and a person's `LABEL_617D` clear the rest). The summit is a talk (`$C2DB` `$B0`)
+  with no person, for which `LABEL_617D` returned before clearing, so `WinEP_Shown` took the
+  escaped enemy for one the talk shows (kind 5, the robot guard's) and gave the windows only the
+  tiles above its graphics. It was never about the first visit: a fight won in between is what
+  cured it. `WinPersonHook` now clears `$C440` for person 0, before the talk's handler can load an
+  enemy of its own; any spot without a person (a razed house) had the same fault. Replayed from
+  `ps1en_1` (fled in the corridor below, up to the summit, Item): the list cut off after 74 cells
+  on the build before, whole (92, pool kind 3) now, on the first visit and the return, with three
+  different enemies fled from and after a won fight; the robot guard's talk still takes kind 5.
+  Released as v1.02 (the owner, 2026-12-24).

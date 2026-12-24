@@ -7915,8 +7915,9 @@ WinPersonHook:
 	ld	(WinShownPerson), a
 	or	a
 	jr	nz, +
-	inc	sp			; none: LABEL_617D returns at once, as its ret z (hl kept)
-	inc	sp
+	ld	($C440), a		; none: a slot a fled fight left is no enemy of this spot's
+	inc	sp			; (WinEP_Shown), and LABEL_617D returns at once, as its ret z
+	inc	sp			; (hl and the flags kept)
 	ret
 +:
 	ld	hl, $FFFF

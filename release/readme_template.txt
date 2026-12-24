@@ -244,7 +244,11 @@ supply your own copy of the game.
   10. CHANGELOG
 --------------------------------------------------------------------------------
 
-  v@VERSION@  -  @DATE@  -  The dialogue window narrowed to the width of
+  v@VERSION@  -  @DATE@  -  Fixed: after running from a fight, the menus
+                           at the top of Bayamare (and in other places
+                           with no one to talk to) could be cut short,
+                           the Item list left partly blank.
+  v1.01  -  29.11.2026  -  The dialogue window narrowed to the width of
                            the longest line (12 cells instead of 20).
                            FM music restored from the Japanese release.
   v1.0  -  26.11.2026  -  Initial release

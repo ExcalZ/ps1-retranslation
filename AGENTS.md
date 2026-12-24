@@ -15,7 +15,7 @@ complete model: copy its structure and tool names when building the pipeline her
 Unlike the siblings this is a **Z80 / Master System** game: the Mega Drive tools
 (`tools/md/`, BlastEm, the 68000 interpreter) do not apply.
 
-**State:** v1.01 (2026-11-29; v1.0 2026-11-26); see `work/STATUS.md`. The script is translated; the engine
+**State:** v1.02 (2026-12-24; v1.01 2026-11-29, v1.0 2026-11-26); see `work/STATUS.md`. The script is translated; the engine
 options on are listed in `PSI_Disasm/ps1.options.asm` (`docs/pipeline.md` section 6; the plan in
 `docs/engine-plan.md`).
 
